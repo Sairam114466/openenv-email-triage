@@ -1,0 +1,27 @@
+name: openenv-email-triage
+version: "1.0.0"
+description: Real-world email triage environment for customer support agents.
+entrypoint: server.app:app
+tags:
+  - openenv
+  - customer-support
+  - email-triage
+runtime:
+  host: 0.0.0.0
+  port: 8000
+actions_model: TriageAction
+observation_model: TriageObservation
+state_model: TriageState
+tasks:
+  - id: easy_refund
+    difficulty: easy
+    description: Delayed order refund request.
+  - id: medium_security
+    difficulty: medium
+    description: Account takeover with suspicious activity.
+  - id: hard_vip_incident
+    difficulty: hard
+    description: Enterprise VIP billing + outage escalation.
+artifacts:
+  dockerfile: Dockerfile
+  baseline: inference.py
